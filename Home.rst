@@ -6,7 +6,7 @@ Flasker Wiki
 Why Flasker?
 ------------
 
-*Flasker helps you build complex apps by seamlessly integrating a database backend, asynchronous workers and a web frontend.*
+*Flasker helps you build complex apps by easily integrating a database backend, asynchronous workers and a web frontend.*
 
 Since all the configuration is contained in a single file, it is very easy to version control everything.
 
