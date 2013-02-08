@@ -3,48 +3,55 @@ Flasker Wiki
 
 *This wiki is under (heavy) development.*
 
+Why Flasker?
+------------
+
+*Flasker helps you build complex apps by seamlessly integrating a database backend, asynchronous workers and a web frontend.*
+
+Since all the configuration is contained in a single file, it is very easy to version control everything.
+
+How does it work?
+-----------------
+
+Flasker is a Flask_ webapp project manager with built in ORM'ed database using SQLAlchemy_ and Celery_ backend support.
+
+- What Flasker is!
+  
+    - A transparent integration of Flask, SQLAlchemy and Celery which lets you
+      configure these individually according to your project needs via a single
+      ``.cfg`` file.
+    
+    - A simple pattern to organize your project via the ``current_project``
+      proxy (cf. `Structuring your project`_ for an example). No more
+      complicated import schemes!
+
+    - A command line tool from where you can create new projects, launch the
+      Flask buit in Werkzeug server, start Celery workers and the Flower_ tool,
+      and run a shell in the current project context (inspired by Flask-Script_).
+
+- What Flasker isn't?
+
+    - A simplified version of Flask, Celery, and SQLAlchemy. Flasker handles the
+      setup but intentionally leaves you free to interact with the raw Flask,
+      Celery and SQLAlchemy session objects. Some knowledge of these frameworks is
+      therefore required. 
+
+Flasker also comes with two optional extensions:
+
+- `ReSTful API`_
+
+- `Authentication`_
+
+Docs
+----
+
+* Overview_
 * Extensions_
 * Utilities_
 * Misc_
 
-- Editing your project:
 
-  The ``flasker`` module exposes a ``current_project`` proxy which grants 
-  access to the Flask app, the Celery application and the SQLAlchemy database
-  object respectively through its attributes ``app``, ``celery``, and ``db``.
-  Inside each project module (as defined by the ``MODULES`` option of the
-  configuration file) you can then do, for example::
-
-    from flasker import current_project
-
-    app = current_project.app
-    # do stuff
-
-The following keys are valid in the ``PROJECT`` section:
-
-* ``NAME``, name of the project
-* ``MODULES``, modules to import on project load (comma separated list)
-* ``DB_URL``, URL of database (defaults to the in memory ``sqlite://``)
-* ``APP_FOLDER``, path to Flask application root folder, relative to the
-  configuration file (defaults to ``app/``)
-* ``APP_STATIC_FOLDER``, path to folder where the Flask static files lie,
-  relative to the Flask root folder (defaults to ``static/``)
-* ``APP_TEMPLATE_FOLDER``, path to folder where the Flask template files lie,
-  relative to the Flask root folder (defaults to ``templates/``)
-* ``STATIC_URL``, optional URL to serve static files
-
-The ``APP`` section can contain any Flask_ configuration options (as defined here: 
-http://flask.pocoo.org/docs/config/) and the ``CELERY`` section can contain any
-Celery_ configuration options (as defined here: http://docs.celeryproject.org/en/latest/configuration.html). Any options defined in either section will be passed along
-to the corresponding object.
-
-There are two pregenerated configurations available through the ``flasker new`` command:
-
-* ``basic``, minimal configuration
-* ``celery``, includes default celery configuration with automatic
-  worker hostname generation and task routing
-
-
+.. _Overview: https://github.com/mtth/flasker/wiki/overview
 .. _Extensions: https://github.com/mtth/flasker/wiki/extensions
 .. _Utilities: https://github.com/mtth/flasker/wiki/utilities
 .. _Misc: https://github.com/mtth/flasker/wiki/misc
